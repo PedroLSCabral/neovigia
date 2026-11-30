@@ -1,0 +1,8 @@
+# dados brutos do DATASUS (grandes demais para o repositório)
+SINASC_2023.csv
+DO23OPEN.csv
+.vscode/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/

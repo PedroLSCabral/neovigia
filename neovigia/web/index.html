@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeoVigia · vigilância da mortalidade neonatal</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca">
+    <span class="sobre">NeoVigia</span>
+    <h1>Vigilância da mortalidade neonatal <span class="ano">· Brasil, 2023</span></h1>
+  </div>
+  <nav class="lentes" role="tablist" aria-label="Lentes do painel">
+    <button role="tab" data-lente="panorama" aria-selected="true"><span class="tecla">1</span>Onde</button>
+    <button role="tab" data-lente="estado"><span class="tecla">2</span><span id="rotulo-estado">Estado</span></button>
+    <button role="tab" data-lente="fatores"><span class="tecla">3</span>Por quê</button>
+    <button role="tab" data-lente="laudo"><span class="tecla">4</span>Laudo</button>
+  </nav>
+</header>
+
+<main class="palco" data-lente="panorama">
+  <section class="lado-mapa" aria-label="Mapa em mosaico das 27 UFs">
+    <div class="chips" id="chips" role="radiogroup" aria-label="Indicador do mapa"></div>
+    <div class="mapa-caixa" id="mapa-caixa"><svg id="mapa" role="img"></svg></div>
+    <div class="legenda" id="legenda"></div>
+    <div class="cartao-uf" id="cartao-uf"></div>
+  </section>
+
+  <section class="lente lente-panorama" id="lente-panorama">
+    <div class="titulo-bloco">
+      <h2 id="pan-titulo"></h2>
+      <p class="leitura" id="pan-leitura"></p>
+    </div>
+    <div class="kpis" id="pan-kpis"></div>
+    <div class="grafico" id="pan-ranking"><svg></svg></div>
+  </section>
+
+  <section class="lente lente-estado" id="lente-estado">
+    <div class="titulo-bloco estado-cab">
+      <div>
+        <p class="sobre-uf" id="est-regiao"></p>
+        <h2 class="nome-uf" id="est-nome"></h2>
+      </div>
+      <span class="pilula" id="est-classe"></span>
+    </div>
+    <div class="kpis" id="est-kpis"></div>
+    <div class="regua-bloco">
+      <span class="regua-rot">As 27 taxas<br>numa régua</span>
+      <div class="grafico" id="est-regua"><svg></svg></div>
+    </div>
+    <div class="duas">
+      <div class="painel">
+        <h3>Onde a gestão pode agir</h3>
+        <p class="leitura">Parcela dos óbitos do estado associada a cada fator (barra) e a do Brasil (traço). Ajustada pela idade gestacional; as parcelas não se somam.</p>
+        <div class="grafico" id="est-fap"><svg></svg></div>
+      </div>
+      <div class="painel">
+        <h3>Perfil dos óbitos</h3>
+        <p class="leitura">% dos óbitos com cada característica: o estado (laranja) e o Brasil (cinza).</p>
+        <div class="grafico" id="est-perfil"><svg></svg></div>
+      </div>
+    </div>
+    <div class="alertas" id="est-alertas"></div>
+  </section>
+
+  <section class="lente lente-fatores" id="lente-fatores">
+    <div class="titulo-bloco">
+      <h2>Quatro sinais clínicos concentram o risco de óbito neonatal</h2>
+      <p class="leitura">Base do Estudo de Caso: 48.982 nascidos vivos, metade óbitos e metade sobreviventes sorteados. Por isso os gráficos comparam o perfil de cada grupo, e não taxas.</p>
+    </div>
+    <div class="grade-fatores">
+      <div class="painel p-forest">
+        <h3>Quanto cada fator multiplica a chance de óbito</h3>
+        <p class="leitura">Odds ratio e IC 95%, em escala logarítmica: dobrar e cair pela metade ficam à mesma distância do 1.</p>
+        <div class="grafico" id="fat-forest"><svg></svg></div>
+      </div>
+      <div class="painel">
+        <h3>Os bebês que morreram pesavam 1.350 g a menos</h3>
+        <p class="leitura">% de cada grupo por faixa de 150 g · medianas marcadas</p>
+        <div class="grafico" id="fat-peso"><svg></svg></div>
+      </div>
+      <div class="painel">
+        <h3>62% dos óbitos eram prematuros (11% dos sobreviventes)</h3>
+        <p class="leitura">% de cada grupo por semanas de gestação</p>
+        <div class="grafico" id="fat-gestacao"><svg></svg></div>
+      </div>
+      <div class="painel">
+        <h3>Prematuro e com baixo peso: quase sempre óbito</h3>
+        <p class="leitura">% de óbitos na amostra · vazio = menos de 30 bebês</p>
+        <div class="grafico" id="fat-calor"><svg></svg></div>
+      </div>
+      <div class="painel">
+        <h3>Com mais consultas, a proporção de óbitos cai de 84% para 33%</h3>
+        <p class="leitura">% de óbitos na amostra por nº de consultas de pré-natal</p>
+        <div class="grafico" id="fat-prenatal"><svg></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lente lente-laudo" id="lente-laudo">
+    <div class="titulo-bloco laudo-cab">
+      <div>
+        <h2 id="lau-titulo"></h2>
+        <p class="leitura">Duas páginas em PDF, geradas por código com os mesmos números e cores do painel. Clique em outro estado no mapa para trocar.</p>
+      </div>
+      <div class="botoes">
+        <a class="botao primario" id="lau-abrir" target="_blank" rel="noopener">Abrir o PDF</a>
+        <a class="botao" id="lau-baixar" download>Baixar</a>
+      </div>
+    </div>
+    <div class="paginas">
+      <img id="lau-p1" alt="Página 1 do laudo">
+      <img id="lau-p2" alt="Página 2 do laudo">
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <span id="fonte"></span>
+  <span class="atalhos">← → troca o estado · 1–4 troca a lente · clique duplo num estado abre a lente do estado</span>
+</footer>
+
+<div class="dica" id="dica" role="tooltip"></div>
+
+<script src="vendor/d3.min.js"></script>
+<script src="dados.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>
