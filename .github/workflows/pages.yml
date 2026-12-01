@@ -1,0 +1,56 @@
+# Publica o painel NeoVigia no GitHub Pages a cada push na main
+# que mexa no painel, nas fontes ou nos laudos.
+name: Publicar painel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "neovigia/web/**"
+      - "neovigia/static/fontes/**"
+      - "neovigia/saidas/laudos/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      # O site leva só o painel, as fontes e os laudos (as bases CSV ficam fora).
+      # No repositório o painel aponta para ../static e ../saidas; no site tudo
+      # fica na raiz, então os caminhos são reescritos.
+      - name: Montar o site
+        run: |
+          mkdir -p _site/static _site/saidas
+          cp -r neovigia/web/. _site/
+          cp -r neovigia/static/fontes _site/static/fontes
+          cp -r neovigia/saidas/laudos _site/saidas/laudos
+          sed -i 's#\.\./static/#static/#g' _site/estilo.css
+          sed -i 's#\.\./saidas/#saidas/#g' _site/painel.js
+          grep -q '\.\./' _site/estilo.css _site/painel.js && { echo "Sobrou caminho com ../"; exit 1; } || true
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  publicar:
+    needs: montar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - id: publicacao
+        uses: actions/deploy-pages@v5

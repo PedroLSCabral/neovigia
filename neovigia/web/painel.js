@@ -549,8 +549,16 @@
       svg.append("line").attr("x1", x(med)).attr("x2", x(med)).attr("y1", m.t).attr("y2", h - m.b).attr("stroke", c).attr("stroke-width", 1.5);
       // óbito: rótulo à esquerda da própria mediana; sobrevivente: à direita do pico, em área vazia
       const esq = k === "obito", rx = esq ? x(med) - 6 : x(4000);
-      svg.append("text").attr("class", "valor").attr("x", rx).attr("y", esq ? m.t + fs() * 3.2 : y(ymax * 0.62)).attr("text-anchor", esq ? "end" : "start")
+      const rot = svg.append("text").attr("class", "valor").attr("x", rx).attr("y", esq ? m.t + fs() * 3.2 : y(ymax * 0.62)).attr("text-anchor", esq ? "end" : "start")
         .html(`<tspan font-weight="700">${esq ? "Óbito" : "Sobrevivente"}</tspan><tspan x="${rx}" dy="1.25em">mediana ${fmtInt(med)} g</tspan>`);
+      // em telas estreitas o rótulo do sobrevivente passaria da borda: encosta na direita e sobe para a área vazia
+      if (!esq) {
+        const larg = rot.node().getBBox().width, lim = w - 4;
+        if (rx + larg > lim) {
+          const nx = lim - larg;
+          rot.attr("x", nx).attr("y", y(ymax * 0.86)).selectAll("tspan").filter((d, i) => i === 1).attr("x", nx);
+        }
+      }
     });
   }
 

@@ -28,6 +28,12 @@ Dê duplo clique em `neovigia/abrir_painel.bat`, ou abra `neovigia/web/index.htm
 
 Atalhos: `1`–`4` trocam a lente, `←` `→` trocam o estado, clique duplo num estado abre a lente do estado.
 
+### Online
+
+O painel é publicado no GitHub Pages: https://pedrolscabral.github.io/neovigia/
+
+A publicação é automática. Cada push na `main` que mexa em `neovigia/web/`, nas fontes ou nos laudos roda o workflow `.github/workflows/pages.yml`. O site leva só o painel, as fontes e os 27 laudos; as bases CSV não vão para o site.
+
 ### Como regenerar os dados e os laudos
 
 ```bash
